@@ -1,0 +1,31 @@
+
+<div id="addForm" class="formNewTravel is-hidden">
+{{ form_start(formCarshare,{
+        'action': path('travel_new', {'id': car.id}),
+        'method': 'POST'
+
+    }) }}
+    <fieldset class="fieldNewTravel">
+        <div class="infoNewTravel">
+            {{ form_row(formCarshare.departureDate) }}
+            {{ form_row(formCarshare.departureCity) }}
+        </div>
+        <div class="infoNewTravel">
+            {{ form_row(formCarshare.arrivalDate) }}
+            {{ form_row(formCarshare.arrivalCity) }}
+        </div>
+        <div class="infoNewTravel">
+            {{ form_row(formCarshare.departureTime) }}
+            {{ form_row(formCarshare.arrivalTime) }}
+        </div>
+        <div class="infoNewTravel">
+            {{ form_row(formCarshare.seat) }}
+        </div>
+        <div class="infoNewTravel">
+            {{ form_row(formCarshare.price) }}
+        </div>
+        {{ form_row(formCarshare.save) }}
+
+    </fieldset>
+{{ form_end(formCarshare) }}   
+</div>

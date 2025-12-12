@@ -1,0 +1,17 @@
+<div class="formSearchDestination">
+{{ form_start(searchForm) }}
+    <div class="fieldFiltersDestination">
+        <div class="filtersDestination">
+            {{ form_row(searchForm.departureCity) }}
+            {{ form_row(searchForm.arrivalCity) }}
+        </div>
+        <div class="filtersDestination">
+            {{ form_row(searchForm.date) }}
+        </div>
+        <div class="filtersDestination">
+        {{ form_row(searchForm.search) }} 
+        </div>
+
+    </div>
+{{ form_end(searchForm) }}
+</div>

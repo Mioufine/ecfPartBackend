@@ -1,0 +1,38 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Etiter mon profile{% endblock %}
+
+{% block content %}
+
+    <h1>Modifier mon profile: </h1>
+     {{ form_errors(profileForm) }}
+
+    {{ form_start(profileForm) }}
+        <fieldset class="fieldIdentification">
+            <div class="inputIdentification">
+                {{ form_row(profileForm.name) }}
+                {{ form_row(profileForm.firstname) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(profileForm.pseudo) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(profileForm.city) }}
+                {{ form_row(profileForm.district) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(profileForm.borndate) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(profileForm.phone) }}
+                {{ form_row(profileForm.email) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(profileForm.picture) }}
+            </div>
+
+            {{ form_row(profileForm.save) }}
+        </fieldset>
+
+    {{ form_end(profileForm) }}
+{% endblock %}

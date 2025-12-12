@@ -1,0 +1,83 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Ecoride - Mes Voyages{% endblock %}
+
+{% block content %}
+    <h1>Mes Voyages avec {{ car.modelBrand.brand }} {{ car.model }}</h1>
+    <button class="btnNewTravel" type="button" data-toggle-form="addForm">Ajouter un voyage</button> 
+    {{include('partials/_formTravel.html.twig')}}
+
+        <h2>Voyage en cours</h2>
+        {% set hasActiveTravel = false %}
+        {% for travel in travels %}
+            {% if travel.statut == false %}
+            {% set hasActiveTravel = true %}
+            <article class="artProgressTravel">
+                <ul class="infoTravel">
+                    <li id="date">Date : </li>
+                    <li id="dateValue">{{travel.departureDate|date('d/m/Y')}}</li>
+                </ul>
+                <ul class="infoTravel">
+                    <li id="departure">Départ : </li>
+                    <li id="departureValue">{{travel.departureCity.city}}</li>
+                    <li id="departureValue departureHours">{{travel.departureTime|format_time('short',locale: 'fr')}}</li>
+                </ul>
+                <ul class="infoTravel">
+                    <li id="arrival">Arrivée : </li>
+                    <li id="arrivalValue">{{travel.arrivalCity.city}}</li>
+                    <li id="arrivalValue arrivalHours">{{travel.arrivalTime|format_time('short',locale: 'fr')}}</li>
+                </ul>
+                <ul class="infoTravel">
+                    <li id="price">Prix : </li>
+                    <li id="priceValue">{{travel.price}}</li>
+                </ul>
+                <ul class="infoTravel">
+                    <li id="vehicle">Nombre de places : </li>
+                    <li id="vehicleValue">{{travel.seat}}</li>
+                </ul>
+                <form method="post" action="{{ path('travel_complete', {id: car.id, travelId: travel.id}) }}" style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('complete-travel-' ~ travel.id) }}">
+                    <button class="btnDepart" type="button">Démarrer</button>
+                    <span class="inProgress" hidden>En cours ...</span>
+                    <button class="btnArrival" type="submit" hidden>Arriver</button>
+                </form>
+            </article>
+            {% endif %}
+        {% endfor %}
+        {% if not hasActiveTravel %}
+            <div>
+                <p>Vous n'avez pas de trajet en cours</p>
+            </div>
+        {% endif %}
+
+        <h2>Anciens Voyages</h2>
+        {% set hasCompletedTravel = false %}
+        {% for travel in travels %}
+            {% if travel.statut == true %}
+            {% set hasCompletedTravel = true %}
+                <article class="artProgressTravel">
+                    <ul class="infoTravel">
+                        <li id="date">Date : </li>
+                        <li id="dateValue">{{travel.departureDate|date('d/m/Y')}}</li>
+                    </ul>
+                    <ul class="infoTravel">
+                        <li id="departure">Départ : </li>
+                        <li id="departureValue">{{travel.departureCity.city}}</li>
+                        <li id="departureValue departureHours">{{travel.departureTime|format_time('short',locale: 'fr')}}</li>
+                    </ul>
+                    <ul class="infoTravel">
+                        <li id="arrival">Arrivée : </li>
+                        <li id="arrivalValue">{{travel.arrivalCity.city}}</li>
+                        <li id="arrivalValue arrivalHours">{{travel.arrivalTime|format_time('short',locale: 'fr')}}</li>
+                    </ul>
+                </article>
+            {% endif %}
+        {% endfor %}
+        {% if not hasCompletedTravel %}
+            <div>
+                <p>Votre historique de trajet est vide</p>
+            </div>
+        {% endif %}
+
+
+{% endblock %}

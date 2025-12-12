@@ -1,0 +1,32 @@
+<div id="usersSection">
+    <table class="tableAdmin">
+        <tbody>
+            <tr class="tAdBlock">
+                <th class="tAdElement" scope="col">ID</th>
+                <th class="tAdElement" scope="col">UTILISATEUR</th>
+                <th class="tAdElement" scope="col">DATE DE CRÉATION</th>
+                <th class="tAdElement" scope="col">E-MAIL</th>
+                <th class="tAdElement" scope="col">VILLE</th>
+                <th class="tAdElement" scope="col">NB VOYAGE</th>
+                <th class="tAdElement" scope="col">NB VOITURES</th>
+                <th class="tAdElement" scope="col">NB CRÉDITS</th>
+                <th class="tAdElement" scope="col">VÉRIFIÉ</th>
+            </tr>
+        
+        {% for user in users %}
+            <tr class="tAdBlock">
+                <th class="tAdElementValue">{{user.id}}</th>
+                <th class="tAdElementValue">{{user.pseudo}}</th>
+                <th class="tAdElementValue">{{user.createAt|date('d/m/y')}}</th>
+                <th class="tAdElementValue">{{user.email}}</th>
+                <th class="tAdElementValue">{{user.city}}</th>
+                <th class="tAdElementValue">{{user.getCarshare|length}}</th>
+                <th class="tAdElementValue">{{user.getCars|length}}</th>
+                <th class="tAdElementValue">{{user.credit}}</th>
+                <td class="tAdElementValue">{% if user.isVerified %}<span>✔️</span>{% else %}<span>❌</span>{% endif %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+</div>

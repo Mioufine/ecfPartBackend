@@ -1,0 +1,89 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Choisir son trajet{% endblock %}
+
+
+{% block content %}
+
+<div class="travelsMain">
+    {{include('partials/_searchTravel.html.twig')}}
+    {% for carshare in carshares %}
+ 
+    <div class="travelInformation">
+        <div class="infoTarvels">
+                <ul class="infoTarvels">
+                    <li id="cities">{{carshare.departureCity.city}} <span>→</span> {{carshare.arrivalCity.city}}</li>
+                </ul>
+                <ul class="infoTarvels">
+                    <li id="departureDate">le {{carshare.departureDate|date('d/m/Y')}}</li>
+                </ul>
+            </div>
+            <div class="hoursTarvels">
+                <ul class="hoursTarvels">
+                    <li id="departureTime">Départ :</li>
+                    <li id="departureTimeValue">{{carshare.departureTime|format_time('short',locale: 'fr')}}</li>
+                    
+                </ul>
+                <ul class="hoursTarvels">
+                    <li id="arrivalTime">Arrivée :</li>
+                    <li id="arrivalTimeValue">{{carshare.arrivalTime|format_time('short',locale: 'fr')}}</li>
+                </ul>
+
+            </div>
+            
+            <div class="infoTarvels">
+                <ul class="infoTravelIdentification">
+                    {% if carshare.userCreator and carshare.userCreator.pictureBase64 %}
+                        <img class="infoIdFigureTravel" src="{{ carshare.userCreator.pictureBase64 }}" alt="Photo de profil">
+                    {% else %}
+                        <img class="infoIdFigureTravel" src="{{ asset('styles/img/avatar02.jpg') }}" alt="Photo par défaut">
+                    {% endif %}
+                    <li id="createDateValue">{{ carshare.userCreator.pseudo }}</li>
+                </ul>
+                <div class="infoTravelIdentification">
+                    <li id="creditPrice">{{carshare.seat}} places disponible</li>
+                    <ul class="infoTarvels">
+                    <li id="name">Animaux autorisé :</li>
+                    {% if carshare.car.animals == 0 %}
+                        <li id="smokerValue">non</li>
+                        {% else %}
+                        <li id="smockerValue">oui</li>
+                    {% endif %}
+                    </ul>
+                    <ul class="infoTarvels">
+                        <li id="firstname">Fumeur :</li>
+                        {% if carshare.car.smocker == 0 %}
+                            <li id="smokerValue">non</li>
+                        {% else %}
+                            <li id="smockerValue">oui</li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <ul class="infoTravelIdentification">
+                    <li id="creditPrice">{{carshare.price}} €</li>
+                    {% if app.user %}
+                            {% if carshare.seat > 0 and carshare.userCreator != app.user %}
+                                {% if not carshare.user.contains(app.user) %}
+                                    <form method="post" action="{{ path('carshare_book', {id: carshare.id}) }}" onsubmit="return confirm('Confirmer la réservation pour {{ (carshare.price / 5)|round(0, 'ceil') + 1 }} crédits ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('book-carshare-' ~ carshare.id) }}">
+                                        <button type="submit" class="btnTravels">Réserver</button>
+                                    </form>
+                                {% endif %}
+                            {% elseif carshare.seat == 0 %}
+                                <button class="btnCancel" disabled>Complet</button>
+                            {% elseif carshare.userCreator == app.user %}
+                                <button class="btnTravels" disabled>Votre trajet</button>
+                            {% endif %}
+                    {% else %}
+                        <a href="{{ path('login') }}" class="btnNewTravel">Connectez-vous pour réserver</a>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        {% else %}
+    <p>Aucun trajet comportant ces destinations n'a été trouvé à cette date.</p>
+    </div>  
+    {% endfor %}
+    
+</div>
+{% endblock %}

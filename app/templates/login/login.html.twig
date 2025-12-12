@@ -1,0 +1,47 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Se connecter{% endblock %}
+
+{% block content %}
+    <form method="post">
+        {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        {% if app.user %}
+            <div class="mb-3">
+                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ path('logout') }}">Logout</a>
+            </div>
+        {% endif %}
+
+        <h1>Connexion</h1>
+        <div class="connexionMain">
+                <fieldset class="fieldIdentification">
+                    <div class="inputIdentification">
+                        <label for="username" >E-mail</label>
+                        <input type="text" value="{{ last_username }}" id="username" name="_username" autocomplete="username" required autofocus>
+                    </div>
+                    <div class="inputIdentification">
+                        <label for="password">Mot de Passe</label>
+                        <input type="password" id="password" name="_password" autocomplete="current-password" required>
+                    </div>
+                    <button class="btnSbumit" type="submit">Connexion</button>
+                    <p>Vous n'avez pas de compte? <a href="{{path('register')}}">Inscrivez-vous</a>!</p>
+                    
+
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                </fieldset>
+        </div>
+
+        {#
+            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+            See https://symfony.com/doc/current/security/remember_me.html
+
+            <div class="checkbox mb-3">
+                <input type="checkbox" name="_remember_me" id="_remember_me">
+                <label for="_remember_me">Remember me</label>
+            </div>
+        #}
+    </form>
+{% endblock %}

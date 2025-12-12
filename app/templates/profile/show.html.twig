@@ -1,0 +1,123 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Compte de {{ user.pseudo }}{% endblock %}
+
+{% block content %}
+
+    <div class="utilisateurMain">
+        <div class="userInformation">
+         <h1>{{ user.firstname }}</h1>
+            <div class="infoIdentification">
+
+                {% if user.pictureBase64 %}
+                    <img class="infoIdFigure" src="{{ user.pictureBase64 }}" alt="Photo de profil">
+                {% else %}
+                    <img class="infoIdFigure" src="{{ asset('styles/img/avatar02.jpg') }}" alt="Photo par défaut">
+                {% endif %}
+            </div>
+            <div class="infoIdentification">
+                <ul class="infoIdentification">
+                    <li id="createDate">Date de création :</li>
+                    <li id="createDateValue">{{user.createAt|date('d/m/Y')}}</li>
+                </ul>
+                <ul class="infoIdentification">
+                    <li id="credit">Crédits :</li>
+                    <li id="creditValue">{{user.credit}}</li>
+                </ul>
+                <a class="btnProfil" href="{{path('profile_edit')}}">Modifier mon profile</a>
+            </div>
+            <ul class="infoIdentification">
+                <li id="name">Nom :</li>
+                <li id="nameValue">{{user.name}}</li>
+            </ul>
+            <ul class="infoIdentification">
+                <li id="firstname">Prénom :</li>
+                <li id="firstnameValue">{{user.firstname}}</li>
+            </ul>
+            <ul class="infoIdentification">
+                <li id="pseudo">Pseudo :</li>
+                <li id="pseudoValue">{{user.pseudo}}</li>
+                </ul>
+            <ul class="infoIdentification">
+                <li id="bornDate">Date de naissance :</li>
+                <li id="bornDateValue">{{user.borndate|date('d M Y')}}</li>
+            </ul>
+            <ul class="infoIdentification">
+                <li id="email">E-mail :</li>
+                <li id="emailValue">{{user.email}}</li>
+            </ul>
+            <ul class="infoIdentification">
+                <li id="phone">Tel n° :</li>
+                <li id="phoneValue">{{user.phone}}</li>
+            </ul>
+        </div>
+        <h2>Véhicules :</h2>
+        <div class="userInformation">
+                {% for message in app.flashes('success') %}
+                    <div class="flashSuccess">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% for message in app.flashes('error') %}
+                    <div class="flashError">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                <button type="button" class="btnCreatFormCar" data-toggle-form="addForm">Ajouter un véhicule</button>
+                {{include('partials/_formCar.html.twig')}}
+                {% for car in cars %}
+                <div class="savingCar">
+                    <form action="{{path('delete_car',{id:car.id})}}" method="post">
+                        <input type="hidden" name="_method" value="POST">
+                         <button type="submit" class="btnRemove">Supprimer</button>
+                    </form>
+                    <ul class="infoVoitureSaving">
+                        <li id="brand">Marque : </li>
+                        <li id="brandValue">{{car.modelBrand.brand}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="model">Model voiture : </li>
+                        <li id="modelValue">{{car.model}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="imatriculation">Imatriculation : </li>
+                        <li id="imatriculationValue">{{car.registration}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="dateImatriculation">Date d'imatriculation : </li>
+                        <li id="dateImatriculationValue">{{car.firstRegistration|date('d/m/Y')}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="energy">Énergie : </li>
+                        <li id="energyValue">{{car.energy}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="color">Couleur : </li>
+                        <li id="colorValue">{{car.color}}</li>
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="animals">Animaux autorisés</li>
+                        {% if car.animals == 0 %}
+                        <li id="animalsValue">non</li>
+                        {% else %}
+                        <li id="animalsValue">oui</li>
+                        {% endif %}
+                    </ul>
+                    <ul class="infoVoitureSaving">
+                        <li id="smoker">Fumeur</li>
+                        {% if car.smocker == 0 %}
+                        <li id="smokerValue">non</li>
+                        {% else %}
+                        <li id="smockerValue">oui</li>
+                        {% endif %}
+                    </ul>
+                    <a class="btnTravels" href="{{path('travels',{id:car.id})}}">Mes Voyages</a>
+
+                </div>
+                {% endfor %}
+                
+        </div>
+    </div>
+
+{% endblock %}

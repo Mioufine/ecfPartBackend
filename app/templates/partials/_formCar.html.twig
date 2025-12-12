@@ -1,0 +1,31 @@
+
+<div id="addForm" class="formCreatCar is-hidden">
+{{ form_start(formCar,{
+        'action': path('profile_new_car'),
+        'method': 'POST',
+        'attr': {'id': 'carForm'}
+    }) }}
+    <fieldset class="creatCar ">
+        <div class="infoVoiture">
+            {{ form_row(formCar.modelBrand) }}
+            {{ form_row(formCar.model) }}
+        </div>
+        <div class="infoVoiture">
+            {{ form_row(formCar.registration) }}
+            {{ form_row(formCar.firstRegistration) }}
+        </div>
+        <div class="infoVoiture">
+            {{ form_row(formCar.color) }}
+        </div>
+        <div class="infoVoiture">
+            {{ form_row(formCar.energy) }}
+        </div>
+        <div class="infoVoiture">
+            {{ form_row(formCar.animals) }}
+            {{ form_row(formCar.smocker) }}
+        </div>
+        {{ form_row(formCar.save) }}
+
+    </fieldset>
+{{ form_end(formCar) }}   
+</div>

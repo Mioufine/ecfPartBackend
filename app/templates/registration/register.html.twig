@@ -1,0 +1,49 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    {% for flash_error in app.flashes('verify_email_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+
+    <div class="inscriptionMain">
+    <h1>Inscription</h1>
+    
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+
+        <fieldset class="fieldIdentification">
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.name) }}
+                {{ form_row(registrationForm.firstname) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.pseudo) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.city) }}
+                {{ form_row(registrationForm.district) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.borndate) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.phone) }}
+                {{ form_row(registrationForm.email) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.plainPassword) }}
+            </div>
+            <div class="inputIdentification">
+                {{ form_row(registrationForm.picture) }}
+            </div>
+            {{ form_row(registrationForm.agreeTerms) }}
+
+            {{ form_row(registrationForm.save) }}
+        </fieldset>
+            
+    {{ form_end(registrationForm) }}
+    </div>
+{% endblock %}

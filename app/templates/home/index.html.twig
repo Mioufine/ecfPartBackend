@@ -1,0 +1,17 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="homeSearch">
+    <h1>Partez au vert avec EcoRide</h1>
+    <h2>Le premier site de covoiturage qui s'adapte à vos convictions écologiques</h2>
+    {{include('partials/_searchTravel.html.twig')}}
+</div>
+<div class="homeDescription">
+    <p>La startup "EcoRide" fraichement crée en France, a pour objectif de réduire l'impact environnemental des déplacements en encourageant le covoiturage. EcoRide prône une approche écologique et souhaite se faire connaître au travers du grand public.</p>
+
+    <p>L’ambition "EcoRide" est de devenir la principale plateforme de covoiturage pour les voyageurs soucieux de l'environnement et ceux qui recherchent une solution économique pour leurs déplacements.</p>
+</div>
+
+{% endblock %}

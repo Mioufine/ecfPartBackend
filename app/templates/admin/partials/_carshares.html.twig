@@ -1,0 +1,60 @@
+
+<div id="carsharesSection">
+<h2>Trajets en cours:</h2>
+<table class="tableAdmin">
+    <tbody>
+        <tr class="tAdBlock">
+            <th class="tAdElement" scope="col">ID</th>
+            <th class="tAdElement" scope="col">VILLE de DÉPART</th>
+            <th class="tAdElement" scope="col">VILLE d'ARRIVÉE</th>
+            <th class="tAdElement" scope="col">CONDUCTEUR</th>
+            <th class="tAdElement" scope="col">PLACES OCCUPÉS</th>
+            <th class="tAdElement" scope="col">PRIX</th>
+            <th class="tAdElement" scope="col">JOUR DU TRAJET</th>
+        </tr>
+    
+    {% for carshare in carshares %}
+        {% if carshare.statut  == 0 %}
+        <tr class="tAdBlock">
+            <th class="tAdElementValue">{{carshare.id}}</th>
+            <th class="tAdElementValue">{{carshare.departureCity.city}}</th>
+            <th class="tAdElementValue">{{carshare.arrivalCity.city}}</th>
+            <th class="tAdElementValue">{{carshare.userCreator.pseudo}}</th>
+            <th class="tAdElementValue">{{carshare.seat}}</th>
+            <th class="tAdElementValue">{{carshare.price}}</th>
+            <th class="tAdElementValue">{{carshare.departureDate|date('d/m/Y')}}</th>   
+        </tr>
+        {% endif %}
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Anciens trajets enregistrés:</h2>
+<table class="tableAdmin">
+    <tbody>
+        <tr class="tAdBlock">
+            <th class="tAdElement" scope="col">ID</th>
+            <th class="tAdElement" scope="col">VILLE de DÉPART</th>
+            <th class="tAdElement" scope="col">VILLE d'ARRIVÉE</th>
+            <th class="tAdElement" scope="col">CONDUCTEUR</th>
+            <th class="tAdElement" scope="col">PLACES OCCUPÉS</th>
+            <th class="tAdElement" scope="col">PRIX</th>
+            <th class="tAdElement" scope="col">JOUR DU TRAJET</th>
+        </tr>
+    
+    {% for carshare in carshares %}
+        {% if carshare.statut %}
+        <tr class="tAdBlock">
+            <th class="tAdElementValue">{{carshare.id}}</th>
+            <th class="tAdElementValue">{{carshare.departureCity.city}}</th>
+            <th class="tAdElementValue">{{carshare.arrivalCity.city}}</th>
+            <th class="tAdElementValue">{{carshare.userCreator.pseudo}}</th>
+            <th class="tAdElementValue">{{carshare.seat}}</th>
+            <th class="tAdElementValue">{{carshare.price}}</th>
+            <th class="tAdElementValue">{{carshare.departureDate|date('d/m/Y')}}</th>   
+        </tr>
+        {% endif %}
+    {% endfor %}
+    </tbody>
+</table>
+</div>

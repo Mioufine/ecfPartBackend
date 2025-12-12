@@ -1,0 +1,29 @@
+{% extends "base.html.twig" %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{asset('styles/css/styles.css')}}">
+{% endblock %}
+
+{% block body %}
+
+
+{{include('partials/_header.html.twig')}}
+<main class="homeMain">
+{% for message in app.flashes('success') %}
+        <div class="flashSucess">
+            {{ message }}
+        </div>
+    {% endfor %}
+    
+    {% for message in app.flashes('error') %}
+        <div class="flashError">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% block content %}
+{% endblock %}
+</main>
+
+
+{{include('partials/_footer.html.twig')}}
+
+{% endblock %}
