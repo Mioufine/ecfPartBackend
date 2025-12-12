@@ -1,14 +1,16 @@
 # ECF ÉCORIDE BACKEND partie 2
 
 ## Installer le projet 
-- **La base de donnée**
+ **La base de donnée**
 
 Mise a disposition dans le dossier bdd/ : les fichiers bdd_er_full_laura.sql avec la structure et les données, bdd_er_donnees_laura.sgl avec seulement les données et bdd_er_structure_laura.sql avec seulement la structure.
 
-- **Sympony**
+ **Sympony**
 
 Projet fonctionnant avec le framework symfony. Les fichiers ce trouve dans le dossiers app/. Au moment d'ouvrir le projet avec le terminal, penser à faire un cd app/ pour accèder a l'application.
 Quand vous vous trouvé sur le site:  Vous pouvez accèder au compte utilisateur Vero et Admin(administrateur).
+
+## Naviguer sur le projet
 
 _Vero_ :
 email: ver@studi.formation
@@ -24,4 +26,7 @@ Il est possible de modifier son profil dans la rubrique "Mon Compte", créer un 
 Il est aussi possible, dans la ribrique "Voyage", de réserver un voyage. 
 
 - _Sur le compte Admin_ :
+  
 Vous pourvez visualiser les comptes utilisateurs, les covoiturages enregistrés en cours ou passé. Dans les statistiques on peut voir Le nombre d'utilisateur, le nombre de trajet, et les revenu des commissions en euro.
+
+Je n'ai pas eu le temps de finir la partie administrateur avec la gestions des utilisateurs et mettre en place un graphique.
